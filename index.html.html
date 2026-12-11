@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Olmosh turlari – qidiruv</title>
+<meta name="claude:search" content="Oʻzbek tilidagi olmoshlarning yetti turi jadvali, soʻz boʻyicha qidiruv va mashq bilan. Foydalanuvchi olmoshni yozadi va u qaysi turga kirishini koʻradi, soʻng oʻzini kichik test orqali sinaydi. Oddiy darslik sahifasi uslubida, oq fonda qora matn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sokin darslik sahifasi, talaba telefonda ochadi
+   IDEA: kitobdagi jadvalning tirik nusxasi
+   PICTURE: qidiruv maydoni va jadvalning oʻzi
+   COLOUR and TYPE: oq qogʻoz, qora siyoh, bitta koʻk urgʻu; PT Serif
+   LAYOUT: bitta ustun, 760px gacha */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171a);--ink:light-dark(#141414,#ececec);--mut:light-dark(#5a5a5a,#a8a8a8);--line:light-dark(#1d1d1d,#8a8a8a);--soft:light-dark(#d9d9d9,#3a3d42);--acc:light-dark(#1a4f8b,#8db8ea);--hl:light-dark(#fff1b8,#5a4a12);--ok:light-dark(#1f6b33,#7fd19a);--bad:light-dark(#a3261f,#f29b94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "PT Serif","Times New Roman",serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:28px max(4vw,16px) 48px}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.1;margin:0 0 6px;font-weight:700;text-wrap:balance}
+h2{font-size:22px;margin:0 0 10px;font-weight:700}
+.sub{color:var(--mut);margin:0 0 22px;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Olmosh turlari</h1>
+<p class="sub">“Amaliy oʻzbek tili” oʻquv qoʻllanmasi, 14-mavzu. Olmoshni yozing – u qaysi turga kirishini jadvalda koʻrasiz.</p>
+
+<style>
+.sbox{display:flex;gap:8px;margin:0 0 8px}
+.sbox input{flex:1;font:inherit;font-size:17px;padding:11px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:48px}
+.sbox input:focus{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:1px}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+button:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent)}
+.res{min-height:28px;margin:0 0 14px;font-size:16px}
+.res b{color:var(--acc)}
+.hint{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.hint button{min-height:36px;padding:4px 12px;font-size:15px;font-style:italic;border-color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{font-weight:700;text-align:center}
+td.n{text-align:center;width:44px}
+td.t{width:34%}
+tr.on td{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.w{font-style:italic}
+mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:2px}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:6px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-style:normal}.stack{border-top:1px solid var(--line)}}
+</style>
+<div class="sbox">
+  <label for="q" style="position:absolute;left:-9999px">Olmoshni yozing</label>
+  <input id="q" type="search" autocomplete="off" placeholder="masalan: kimdir">
+  <button id="clr" type="button">Tozalash</button>
+</div>
+<p class="res" id="res" aria-live="polite"></p>
+<div class="hint" id="hint"></div>
+<table class="stack" id="tbl">
+  <thead><tr><th>№</th><th>Olmosh turi</th><th>Misollar</th></tr></thead>
+  <tbody id="tb"></tbody>
+</table>
+
+<style>
+.quiz{margin-top:36px;padding-top:22px;border-top:2px solid var(--line)}
+.word{font-size:clamp(30px,7vw,40px);font-weight:700;font-style:italic;margin:6px 0 14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+.opts button{text-align:left}
+.opts button.ok{border-color:var(--ok);color:var(--ok)}
+.opts button.bad{border-color:var(--bad);color:var(--bad)}
+.fb{min-height:26px;margin:12px 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sc{color:var(--mut);font-size:16px}
+</style>
+<section class="quiz">
+  <div class="row"><h2>Oʻzingizni sinang</h2><span class="sc" id="sc">Toʻgʻri javoblar: 0 / 0</span></div>
+  <p style="margin:0;color:var(--mut)">Bu olmosh qaysi turga kiradi?</p>
+  <p class="word" id="word"></p>
+  <div class="opts" id="opts"></div>
+  <p class="fb" id="fb" aria-live="polite"></p>
+  <button id="next" type="button">Keyingi soʻz →</button>
+</section>
+</div>
+
+<script>
+{
+const T=[
+ {n:"Kishilik olmoshlari",w:["men","biz","sen","siz","u","ular"],p:{"men":"I shaxs","biz":"I shaxs","sen":"II shaxs","siz":"II shaxs","u":"III shaxs","ular":"III shaxs"}},
+ {n:"Koʻrsatish olmoshlari",w:["bu","shu","oʻsha","mana shu","mana bu","ana shu"]},
+ {n:"Soʻroq olmoshlari",w:["kim","nima","qanday","necha","qaysi","qancha","nega","qalay"]},
+ {n:"Oʻzlik olmoshi",w:["oʻz"]},
+ {n:"Belgilash-jamlash olmoshlari",w:["hamma","butun","barcha","bari","har kim","har qanday"]},
+ {n:"Boʻlishsizlik olmoshlari",w:["hech kim","hech qanday","hech nima","hech qaysi"]},
+ {n:"Gumon olmoshlari",w:["allakim","allaqanday","allaqaysi","kimdir","nimadir","allanima"],k:true}
+];
+const $=id=>document.getElementById(id);
+const q=$('q'),tb=$('tb'),res=$('res');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().replace(/[‘’'`ʼ´]/g,'ʻ').replace(/\s+/g,' ').trim();
+function fmt(t,f){
+  if(t.p){
+    const g=[["men","biz","I shaxs"],["sen","siz","II shaxs"],["u","ular","III shaxs"]];
+    return g.map(([a,b,s])=>`<span class="w">${m(a,f)}, ${m(b,f)}</span> (${s})`).join('; ');
+  }
+  return '<span class="w">'+t.w.map(x=>m(x,f)).join(', ')+'</span>'+(t.k?' kabilar':'');
+}
+function m(x,f){return f&&norm(x).includes(f)?'<mark>'+esc(x)+'</mark>':esc(x)}
+function draw(){
+  const f=norm(q.value);const hits=[];
+  tb.innerHTML=T.map((t,i)=>{
+    const h=f&&t.w.some(x=>norm(x).includes(f));
+    if(h)hits.push(t);
+    return `<tr class="${h?'on':''}"><td class="n">${i+1}.</td><td class="t">${esc(t.n)}</td><td>${fmt(t,f)}</td></tr>`;
+  }).join('');
+  if(!f){res.textContent='';return}
+  const exact=T.find(t=>t.w.some(x=>norm(x)===f));
+  if(exact){
+    const w=exact.w.find(x=>norm(x)===f);
+    res.innerHTML=`<i>${esc(w)}</i> – <b>${esc(exact.n.toLowerCase())}</b>${exact.p?' ('+exact.p[w]+')':''}.`;
+  }else if(hits.length){
+    res.innerHTML='Mos keladi: '+hits.map(t=>'<b>'+esc(t.n.toLowerCase())+'</b>').join(', ')+'.';
+  }else{
+    res.textContent='Bunday olmosh jadvalda yoʻq. Yozilishini tekshiring (oʻ, gʻ).';
+  }
+}
+q.addEventListener('input',draw);
+$('clr').addEventListener('click',()=>{q.value='';draw();q.focus()});
+$('hint').innerHTML=['kimdir','oʻsha','hech kim','barcha','oʻz','siz'].map(x=>`<button type="button" data-w="${x}">${x}</button>`).join('');
+$('hint').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;q.value=b.dataset.w;draw()});
+draw();
+
+const all=[];T.forEach((t,i)=>t.w.forEach(w=>all.push({w,i})));
+let cur=null,last=-1,ok=0,tot=0,done=false;
+const opts=$('opts'),fb=$('fb');
+opts.innerHTML=T.map((t,i)=>`<button type="button" data-i="${i}">${esc(t.n)}</button>`).join('');
+function ask(){
+  let k;do{k=Math.floor(Math.random()*all.length)}while(k===last&&all.length>1);
+  last=k;cur=all[k];done=false;
+  $('word').textContent=cur.w;fb.textContent='';
+  opts.querySelectorAll('button').forEach(b=>b.className='');
+}
+opts.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||done)return;
+  done=true;tot++;const i=+b.dataset.i;
+  const right=opts.querySelector(`[data-i="${cur.i}"]`);
+  if(i===cur.i){ok++;b.className='ok';fb.style.color='var(--ok)';fb.textContent='Toʻgʻri!';}
+  else{b.className='bad';right.className='ok';fb.style.color='var(--bad)';fb.textContent='Notoʻgʻri. «'+cur.w+'» – '+T[cur.i].n.toLowerCase()+'.';}
+  $('sc').textContent='Toʻgʻri javoblar: '+ok+' / '+tot;
+});
+$('next').addEventListener('click',ask);
+ask();
+}
+</script>
+</body>
+</html>
